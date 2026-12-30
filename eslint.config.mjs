@@ -1,8 +1,9 @@
 import js from '@eslint/js';
 import globals from 'globals';
+import { defineConfig } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
-export default tseslint.config(
+export default defineConfig(
     {
         ignores: [
             'node_modules/**',
@@ -71,7 +72,7 @@ export default tseslint.config(
             'arrow-parens': ['error', 'as-needed'],
             'brace-style': ['error', '1tbs'],
             'block-spacing': 'error',
-            'no-multiple-empty-lines': ['error', { max: 1 }],
+            'no-multiple-empty-lines': ['error', { 'max': 1 }],
 
             'prefer-const': 'error',
             'no-var': 'error',
@@ -79,7 +80,7 @@ export default tseslint.config(
             'object-shorthand': ['error', 'always'],
             'dot-notation': 'error',
 
-            eqeqeq: ['error', 'always', { null: 'ignore' }],
+            'eqeqeq': ['error', 'always', { 'null': 'ignore' }],
             'no-shadow': 'error',
             'no-cond-assign': 'error',
             'no-unreachable': 'error',
@@ -90,9 +91,9 @@ export default tseslint.config(
             'no-dupe-args': 'error',
             'no-redeclare': 'error',
             'no-self-assign': 'error',
-            'no-empty': ['error', { allowEmptyCatch: true }],
+            'no-empty': ['error', { 'allowEmptyCatch': true }],
             'no-empty-function': ['warn', {
-                allow: [
+                'allow': [
                     'methods',
                     'constructors'
                 ]

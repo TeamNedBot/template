@@ -25,17 +25,6 @@
 
 This repository is a template, not a runtime package or application. It intentionally contains no application source, entry point, or build output.
 
-## Included defaults
-
-- Node.js 22
-- Copyable TypeScript project configuration with native Node.js ESM conventions (`NodeNext`)
-- ESLint flat configuration
-- Four-space indentation, single quotes and semicolons
-- EditorConfig and LF line-ending rules
-- npm configuration with exact dependency versions
-- GitHub Actions baseline workflow
-- VS Code extension recommendations
-
 ## Using this template
 
 1. Create a repository using **Use this template**.
@@ -47,14 +36,15 @@ Project-specific configuration should build on these defaults rather than replac
 
 ## TypeScript and modules
 
-New projects should use TypeScript and ESM:
+New projects should use TypeScript and native Node.js ESM:
 
 - Set `"type": "module"` in `package.json`.
-- Use `module` and `moduleResolution` set to `NodeNext`.
-- Use `import` and `export`.
-- Include `.js` extensions in relative imports that will run as native Node.js ESM after compilation.
+- Use `module: "ESNext"` and `moduleResolution: "Bundler"`.
+- Use `import` and `export`, with extensionless relative imports in TypeScript source.
+- Run `tsc-alias` after compilation to add `.js` extensions to emitted relative imports so the output runs as native Node.js ESM.
+- Use Node.js 22.18 or newer.
 
-Tooling configuration may use `.mjs` when it needs to be explicitly ESM. A copyable project-level configuration is provided at `templates/tsconfig.json`. When creating a project from this template, move that file into the new repository root as `tsconfig.json`, then remove the `templates/` directory. The resulting project has one root `tsconfig.json` with all shared defaults included; adjust its paths and options for the project as needed.
+Tooling configuration may use `.mjs` when it needs to be explicitly ESM. Copyable project-level configurations are provided in `templates/tsconfig.json` and `templates/tsconfig.test.json`. Move them into the new repository root as `tsconfig.json` and `tsconfig.test.json`, then remove the `templates/` directory. The production configuration emits application source from `src/`; the test configuration typechecks source and tests without emitting files. Adjust paths and options for the project as needed.
 
 ## Customisation
 

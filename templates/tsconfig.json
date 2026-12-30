@@ -9,18 +9,21 @@
         "strict": true,
         "noUncheckedIndexedAccess": true,
         "exactOptionalPropertyTypes": true,
+        "noImplicitOverride": true,
+        "noPropertyAccessFromIndexSignature": true,
         "forceConsistentCasingInFileNames": true,
         "skipLibCheck": true,
         "verbatimModuleSyntax": true,
+        "isolatedModules": true,
         "resolveJsonModule": true,
         "declaration": true,
         "sourceMap": true,
         "noEmit": false,
+        "noEmitOnError": true,
         "rootDir": "./src",
         "outDir": "./dist"
     },
     "include": [
-        "src/**/*.ts",
-        "test/**/*.ts"
+        "src/**/*.ts"
     ]
 }

@@ -3,7 +3,3 @@ dist/
 coverage/
 .next/
 out/
-
-.env
-.env.*
-!.env.example
