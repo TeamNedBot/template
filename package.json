@@ -5,17 +5,24 @@
     "private": true,
     "type": "module",
     "engines": {
-        "node": ">=22.0.0"
+        "node": ">=22.18.0"
     },
     "scripts": {
+        "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; for (const path of ['dist', 'coverage']) rmSync(path, { recursive: true, force: true });\"",
+        "build": "npm run clean && tsc -p tsconfig.json && tsc-alias -p tsconfig.json --resolve-full-paths --resolve-full-extension .js",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
         "lint": "eslint .",
         "lint:fix": "eslint . --fix",
-        "lint:strict": "eslint . --max-warnings=0"
+        "lint:strict": "eslint . --max-warnings=0",
+        "version:patch": "npm version patch --no-git-tag-version",
+        "version:minor": "npm version minor --no-git-tag-version",
+        "version:major": "npm version major --no-git-tag-version"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "eslint": "^10.17.0",
         "globals": "^17.7.0",
+        "tsc-alias": "1.9.13",
         "typescript": "^5.9.0",
         "typescript-eslint": "^8.76.0"
     }
